@@ -1,0 +1,19 @@
+# Raw source archives & unoptimized frames (site serves assets/)
+*.zip
+clip1 frame.zip/
+clip2 frames.zip/
+clip3 frame.zip/
+flowclip frame.zip/
+
+# Reference stills
+car image.png
+e1.png
+e2.png
+k1.png
+k2.png
+k3.png
+k4.png
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db

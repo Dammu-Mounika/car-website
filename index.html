@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NOCTIS — Electric grand touring engineered for the blackout city. Quiet, precise, driven by one line of light." />
+  <title>NOCTIS — Drive the Night</title>
+
+  <!-- Google Fonts: Archivo (variable width 125 expanded, weights 300/400), Inter 400, JetBrains Mono 400 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,300;125,400&family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed Film Grain Overlay (drawn once to offscreen canvas, shifted ~8fps) -->
+  <canvas id="grain-canvas" class="grain-overlay" aria-hidden="true"></canvas>
+
+  <!-- Custom Cursor ("The Headlight", desktop fine pointer only) -->
+  <div id="cursor" class="cursor" aria-hidden="true">
+    <span class="cursor-ring"></span>
+    <span class="cursor-dot"></span>
+    <span class="cursor-label"></span>
+  </div>
+
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" role="status" aria-label="Loading NOCTIS experience">
+    <div class="preloader-inner">
+      <div class="preloader-wordmark display-type">NOCTIS</div>
+      <div class="preloader-track" aria-hidden="true">
+        <div id="preloader-line" class="preloader-line"></div>
+      </div>
+      <div id="preloader-count" class="preloader-count hud-type">000</div>
+    </div>
+  </div>
+
+  <!-- Fixed Navigation (mix-blend-mode: difference) -->
+  <header id="site-nav" class="site-nav">
+    <a href="#hero" class="nav-wordmark display-type" data-cursor-label="VIEW">NOCTIS</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#lineup" class="nav-link hud-type" data-cursor-label="MENU">Models</a>
+      <a href="#dismantle" class="nav-link hud-type" data-cursor-label="MENU">Technology</a>
+      <a href="#reserve" class="nav-link hud-type" data-cursor-label="RESERVE">Reserve</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- SECTION 1: HERO (Pinned Scrollytelling) -->
+    <section id="hero" class="pinned-section hero-section" aria-label="NOCTIS Introduction">
+      <div class="sticky-stage hero-stage">
+        <canvas id="hero-canvas" class="sequence-canvas" aria-hidden="true"></canvas>
+
+        <!-- Reduced-motion fallback static frames -->
+        <div id="hero-reduced-frames" class="reduced-frames" aria-hidden="true"></div>
+
+        <!-- Left-edge HUD -->
+        <aside class="hero-hud" aria-hidden="true">
+          <div class="hud-chapter">
+            <span class="hud-tick"></span>
+            <span id="hud-chapter-num" class="hud-type">01/04</span>
+          </div>
+          <div class="hud-metrics">
+            <div class="hud-metric">
+              <span id="hud-speed" class="hud-value hud-type">000</span>
+              <span class="hud-unit hud-type">KM/H</span>
+            </div>
+            <div class="hud-metric">
+              <span id="hud-distance" class="hud-value hud-type">0.0</span>
+              <span class="hud-unit hud-type">KM</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Hero Text Chapters (positioned in empty sky; portrait adjusts above/below) -->
+        <div class="hero-chapters">
+          <div class="hero-chapter hero-chapter--0" data-chapter="0">
+            <h1 class="display-type hero-title">
+              <span class="line-mask"><span class="line-inner">NOCTIS</span></span>
+            </h1>
+            <p class="body-type hero-sub">
+              <span class="line-mask"><span class="line-inner">The city is asleep.</span></span>
+            </p>
+            <div class="scroll-hint" aria-hidden="true">
+              <span class="hud-type">SCROLL TO WAKE IT</span>
+              <span class="scroll-hint-line"></span>
+            </div>
+          </div>
+
+          <div class="hero-chapter hero-chapter--1" data-chapter="1">
+            <h2 class="display-type chapter-headline">
+              <span class="line-mask"><span class="line-inner">It doesn&rsquo;t need</span></span>
+              <span class="line-mask"><span class="line-inner">the city&rsquo;s light.</span></span>
+            </h2>
+          </div>
+
+          <div class="hero-chapter hero-chapter--2" data-chapter="2">
+            <h2 class="display-type chapter-headline">
+              <span class="line-mask"><span class="line-inner">It brings its own.</span></span>
+            </h2>
+          </div>
+
+          <div class="hero-chapter hero-chapter--3" data-chapter="3">
+            <h2 class="display-type chapter-headline">
+              <span class="line-mask"><span class="line-inner">GT-E</span></span>
+            </h2>
+            <p class="hud-type hero-specs">
+              <span class="line-mask"><span class="line-inner">0&ndash;100 KM/H 3.1S &middot; 640 KM RANGE &middot; DUAL MOTOR</span></span>
+            </p>
+            <a href="#dismantle" class="text-link hud-type" data-cursor-label="VIEW">
+              <span>Discover the GT-E</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 1px Xenon Progress Line -->
+        <div class="section-progress-track" aria-hidden="true">
+          <div id="hero-progress-bar" class="section-progress-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: STATEMENT (100vh, not pinned) -->
+    <section id="statement" class="statement-section" aria-labelledby="statement-heading">
+      <div class="statement-inner">
+        <p class="hud-type section-kicker">02 &mdash; ENGINEERING</p>
+        <h2 id="statement-heading" class="display-type statement-copy">
+          Every part was designed to disappear into one line of light.
+        </h2>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DISMANTLE (Pinned Scrollytelling) -->
+    <section id="dismantle" class="pinned-section dismantle-section" aria-labelledby="dismantle-title">
+      <div class="sticky-stage dismantle-stage">
+        <canvas id="dismantle-canvas" class="sequence-canvas" aria-hidden="true"></canvas>
+
+        <!-- Reduced-motion fallback static frames -->
+        <div id="dismantle-reduced-frames" class="reduced-frames dismantle-reduced" aria-hidden="true"></div>
+
+        <div class="dismantle-header">
+          <p class="hud-type section-kicker">02.5 &mdash; ARCHITECTURE</p>
+          <h2 id="dismantle-title" class="display-type dismantle-heading" data-reveal>
+            <span class="line-mask"><span class="line-inner">Look closer.</span></span>
+          </h2>
+        </div>
+
+        <!-- Callouts injected/positioned from config.js -->
+        <div id="dismantle-callouts" class="dismantle-callouts" aria-label="Vehicle architecture callouts"></div>
+
+        <!-- 1px Xenon Progress Line -->
+        <div class="section-progress-track" aria-hidden="true">
+          <div id="dismantle-progress-bar" class="section-progress-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: LINEUP (Hover Accordion, 100vh, not pinned) -->
+    <section id="lineup" class="lineup-section" aria-labelledby="lineup-heading">
+      <div class="lineup-header">
+        <p class="hud-type section-kicker">03 &mdash; THE LINEUP</p>
+        <h2 id="lineup-heading" class="display-type lineup-title" data-reveal>
+          <span class="line-mask"><span class="line-inner">Five ways to drive the night.</span></span>
+        </h2>
+      </div>
+
+      <div id="lineup-track" class="lineup-track" role="region" aria-label="NOCTIS vehicle lineup"></div>
+    </section>
+
+    <!-- SECTION 5: RESERVE (100vh) -->
+    <section id="reserve" class="reserve-section" aria-labelledby="reserve-heading">
+      <div class="reserve-inner">
+        <h2 id="reserve-heading" class="display-type reserve-title" data-reveal>
+          <span class="line-mask"><span class="line-inner">Drive the night.</span></span>
+        </h2>
+        <p class="body-type reserve-copy">
+          First allocation deliveries begin Q4 2026. Private studio consultations by invitation.
+        </p>
+        <button id="reserve-cta" type="button" class="reserve-button hud-type" data-cursor-label="RESERVE">
+          <span class="reserve-tick" aria-hidden="true"></span>
+          <span>RESERVE YOUR NOCTIS</span>
+        </button>
+      </div>
+
+      <!-- Minimal Reservation Drawer (flat solid --graphite, 1px hairline, no blur/glow) -->
+      <div id="reserve-panel" class="reserve-panel" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="reserve-panel-title">
+        <div class="reserve-panel-box">
+          <div class="reserve-panel-top">
+            <span id="reserve-panel-title" class="hud-type">RESERVATION REQUEST</span>
+            <button id="reserve-close" type="button" class="reserve-close hud-type" data-cursor-label="MENU">CLOSE</button>
+          </div>
+          <form id="reserve-form" class="reserve-form">
+            <label class="field">
+              <span class="hud-type">MODEL</span>
+              <select id="reserve-model" name="model" class="field-input body-type"></select>
+            </label>
+            <label class="field">
+              <span class="hud-type">FULL NAME</span>
+              <input type="text" name="name" required placeholder="Alex Mercer" class="field-input body-type" />
+            </label>
+            <label class="field">
+              <span class="hud-type">EMAIL</span>
+              <input type="email" name="email" required placeholder="alex@example.com" class="field-input body-type" />
+            </label>
+            <button type="submit" class="reserve-button hud-type" data-cursor-label="RESERVE">
+              <span class="reserve-tick" aria-hidden="true"></span>
+              <span>CONFIRM ALLOCATION REQUEST</span>
+            </button>
+            <p id="reserve-status" class="body-type reserve-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="display-type footer-wordmark">NOCTIS</span>
+        <p class="hud-type footer-legal">&copy; 2026 NOCTIS (FICTIONAL BRAND)</p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="hud-type footer-col-title">VEHICLES</h3>
+        <ul class="footer-list">
+          <li><a href="#lineup" class="hud-type" data-model-jump="gt-e" data-cursor-label="VIEW">GT-E</a></li>
+          <li><a href="#lineup" class="hud-type" data-model-jump="s" data-cursor-label="VIEW">S</a></li>
+          <li><a href="#lineup" class="hud-type" data-model-jump="x" data-cursor-label="VIEW">X</a></li>
+          <li><a href="#lineup" class="hud-type" data-model-jump="r" data-cursor-label="VIEW">R</a></li>
+          <li><a href="#lineup" class="hud-type" data-model-jump="one" data-cursor-label="VIEW">ONE</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="hud-type footer-col-title">ARCHITECTURE</h3>
+        <ul class="footer-list">
+          <li><a href="#statement" class="hud-type" data-cursor-label="VIEW">Engineering</a></li>
+          <li><a href="#dismantle" class="hud-type" data-cursor-label="VIEW">Monocoque</a></li>
+          <li><a href="#dismantle" class="hud-type" data-cursor-label="VIEW">110 kWh Pack</a></li>
+          <li><a href="#dismantle" class="hud-type" data-cursor-label="VIEW">Axial-Flux</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="hud-type footer-col-title">STUDIO</h3>
+        <ul class="footer-list">
+          <li><a href="#reserve" class="hud-type" data-cursor-label="RESERVE">Reserve</a></li>
+          <li><a href="#hero" class="hud-type" data-cursor-label="VIEW">Top</a></li>
+          <li><span class="hud-type footer-muted">Zurich &middot; Tokyo &middot; Los Angeles</span></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
